@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOVA — Cycle Syncing Nutrition</title>
+<meta name="description" content="SOVA syncs your meals, mood, and movement to your cycle so you can feel your best all month long. Coming soon to the App Store.">
+<link rel="icon" href="img/favicon.png">
+<meta property="og:title" content="SOVA — Feel your best, all month long">
+<meta property="og:description" content="Nutrition, mood, and movement in tune with your cycle.">
+<meta property="og:image" content="img/plate.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF5EF; --ink: #241f1c; --sub: #6f675f;
+    --rose: #BE5470; --sage: #93C49E; --apricot: #E8956B; --lavender: #8E84B8;
+    --card: #ffffff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+  body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.6; }
+  h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; font-weight: 600; line-height: 1.08; }
+  img { max-width: 100%; display: block; }
+  a { color: var(--rose); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+  .brand img { width: 34px; height: auto; }
+  .brand span { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 26px; letter-spacing: 6px; }
+  .pill { font-size: 13px; font-weight: 600; letter-spacing: 1px; color: var(--rose); background: rgba(190,84,112,.1); padding: 9px 18px; border-radius: 999px; white-space: nowrap; }
+
+  /* washes */
+  .washed { position: relative; overflow: hidden; }
+  .washed::before { content: ""; position: absolute; inset: 0; pointer-events: none; background:
+    radial-gradient(700px 520px at 10% 0%, rgba(190,84,112,.10), transparent 70%),
+    radial-gradient(800px 600px at 95% 25%, rgba(147,196,158,.12), transparent 70%),
+    radial-gradient(900px 700px at 45% 100%, rgba(232,149,107,.08), transparent 72%); }
+  .washed > * { position: relative; }
+
+  /* hero */
+  .hero { text-align: center; padding: 72px 0 40px; }
+  .eyebrow { font-size: 14px; font-weight: 600; letter-spacing: 7px; color: var(--rose); margin-bottom: 22px; }
+  .hero h1 { font-size: clamp(44px, 7vw, 84px); }
+  .hero p.lead { font-size: clamp(17px, 2.4vw, 22px); color: var(--sub); margin: 22px auto 0; max-width: 560px; }
+  .cta { display: inline-block; margin-top: 34px; background: var(--ink); color: var(--cream); text-decoration: none; font-weight: 600; font-size: 16px; padding: 16px 34px; border-radius: 999px; }
+  .cta small { display: block; font-weight: 400; font-size: 12px; opacity: .75; }
+  .hero .phones { display: flex; justify-content: center; gap: 28px; margin-top: 56px; }
+
+  /* phone frame */
+  .phone { background: #1c1a18; border-radius: 44px; padding: 9px; width: min(300px, 78vw); box-shadow: 0 30px 70px rgba(60,40,30,.28), 0 6px 20px rgba(60,40,30,.14); flex-shrink: 0; }
+  .phone .screen { border-radius: 36px; overflow: hidden; background: #FAF9F6; }
+  .phone.tilt-l { transform: rotate(-4deg); }
+  .phone.tilt-r { transform: rotate(3.5deg); margin-top: 34px; }
+  @media (max-width: 640px) { .hero .phones .tilt-r { display: none; } }
+
+  /* quote band */
+  .band { background: linear-gradient(120deg, rgba(190,84,112,.09), rgba(142,132,184,.10)); text-align: center; padding: 66px 24px; margin: 70px 0; }
+  .band p { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(24px, 3.6vw, 36px); color: var(--ink); max-width: 640px; margin: 0 auto; }
+
+  /* features */
+  .feature { display: flex; align-items: center; gap: clamp(28px, 6vw, 84px); padding: 56px 0; }
+  .feature:nth-child(even) { flex-direction: row-reverse; }
+  .feature .copy { flex: 1; }
+  .feature .shot { flex: 0 0 auto; }
+  .feature h2 { font-size: clamp(32px, 4.4vw, 48px); margin-bottom: 14px; }
+  .feature p { color: var(--sub); font-size: 17px; max-width: 440px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 3px; margin-bottom: 14px; padding: 6px 14px; border-radius: 999px; }
+  @media (max-width: 760px) { .feature, .feature:nth-child(even) { flex-direction: column; text-align: center; } .feature p { margin: 0 auto; } }
+
+  /* closing */
+  .closing { text-align: center; padding: 40px 0 90px; }
+  .closing h2 { font-size: clamp(36px, 5vw, 56px); }
+  .closing p { color: var(--sub); margin-top: 14px; }
+
+  footer { border-top: 1px solid rgba(36,31,28,.1); padding: 36px 0 56px; }
+  footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+  footer .brand img { width: 26px; }
+  footer .brand span { font-size: 20px; letter-spacing: 5px; }
+  footer .links { display: flex; gap: 26px; font-size: 14px; }
+  footer .links a { color: var(--sub); text-decoration: none; }
+  footer .links a:hover { color: var(--rose); }
+  footer .fine { width: 100%; color: var(--sub); font-size: 12.5px; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<div class="washed">
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#"><img src="img/crescent.png" alt="SOVA crescent moon logo"><span>SOVA</span></a>
+      <span class="pill">COMING SOON TO THE APP STORE</span>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">CYCLE SYNCING NUTRITION</div>
+      <h1>Feel your best,<br>all month long</h1>
+      <p class="lead">Your body changes every week. SOVA syncs your meals, mood, and movement to your cycle, so feeling good stops being a guessing game.</p>
+      <a class="cta" href="#features">See how it works<small>iPhone · launching 2026</small></a>
+      <div class="phones">
+        <div class="phone tilt-l"><div class="screen"><img src="img/05-phase.png" alt="SOVA phase guide with watercolor moon"></div></div>
+        <div class="phone tilt-r"><div class="screen"><img src="img/02-home-hero.png" alt="SOVA home screen with tonight's meal"></div></div>
+      </div>
+    </header>
+  </div>
+
+  <div class="band"><p>&ldquo;Your body changes every week. Your nutrition should too.&rdquo;</p></div>
+
+  <main class="wrap" id="features">
+
+    <section class="feature">
+      <div class="copy">
+        <span class="tag" style="color:var(--sage); background:rgba(147,196,158,.16)">EAT WITH EASE</span>
+        <h2>Eat without the overthinking</h2>
+        <p>Snap a photo of your plate and SOVA names the food and fills in the nutrition for you. No weighing, no searching, no guilt. Just eat and get on with your day.</p>
+      </div>
+      <div class="shot"><div class="phone"><div class="screen"><img src="img/07-log-food.png" alt="Photo food logging in SOVA"></div></div></div>
+    </section>
+
+    <section class="feature">
+      <div class="copy">
+        <span class="tag" style="color:var(--apricot); background:rgba(232,149,107,.16)">MEALS, PLANNED</span>
+        <h2>Know what your body needs</h2>
+        <p>A full day of meals matched to where you are in your cycle, breakfast to snack, with every recipe already inside. Never wonder what to cook again.</p>
+      </div>
+      <div class="shot"><div class="phone"><div class="screen"><img src="img/10-meal-plan.png" alt="A day of phase-matched meals in SOVA"></div></div></div>
+    </section>
+
+    <section class="feature">
+      <div class="copy">
+        <span class="tag" style="color:var(--lavender); background:rgba(142,132,184,.16)">GENTLE HABITS</span>
+        <h2>Feel a little better every day</h2>
+        <p>Three gentle rings for food, mood, and movement keep you in rhythm with your body. No punishing streaks and no pressure. Miss a day and simply pick back up.</p>
+      </div>
+      <div class="shot"><div class="phone"><div class="screen"><img src="img/03-home-rings.png" alt="SOVA habit rings and hormone chart"></div></div></div>
+    </section>
+
+    <section class="feature">
+      <div class="copy">
+        <span class="tag" style="color:var(--rose); background:rgba(190,84,112,.13)">YOUR PATTERNS</span>
+        <h2>Understand your cycle</h2>
+        <p>See your phase, your hormone curves, and what to expect next. A calendar of your moods and symptoms reveals the patterns that were always there.</p>
+      </div>
+      <div class="shot"><div class="phone"><div class="screen"><img src="img/08-calendar.png" alt="SOVA cycle calendar and mood trends"></div></div></div>
+    </section>
+
+    <section class="closing">
+      <h2 class="serif">A kinder way to care for yourself</h2>
+      <p>SOVA is launching soon on the App Store.</p>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/crescent.png" alt=""><span>SOVA</span></a>
+    <div class="links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="mailto:info@samsavat.com">Support</a>
+    </div>
+    <div class="fine">© 2026 SOVA. SOVA offers general wellness guidance and is not a medical device or a substitute for professional medical advice.</div>
+  </div>
+</footer>
+
+</body>
+</html>
